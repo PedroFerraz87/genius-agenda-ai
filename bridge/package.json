@@ -1,0 +1,12 @@
+{
+  "name": "genius-whatsapp-bridge",
+  "private": true,
+  "description": "Ponte WhatsApp Web (Baileys) -> servidor Genius Agenda AI",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.24",
+    "pino": "9.6.0",
+    "qrcode-terminal": "0.12.0"
+  }
+}

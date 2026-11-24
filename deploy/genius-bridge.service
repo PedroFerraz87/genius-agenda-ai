@@ -1,0 +1,18 @@
+# Ponte WhatsApp Web do Genius Agenda AI.
+# Os marcadores __USER__, __DIR__ e __NODE__ são preenchidos por deploy/instalar.sh.
+# Antes de iniciar pela primeira vez, pareie o WhatsApp rodando `node index.js`
+# à mão em bridge/ (o QR aparece no terminal).
+[Unit]
+Description=Genius Agenda AI - ponte WhatsApp
+After=network-online.target genius-server.service
+Wants=network-online.target genius-server.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__/bridge
+ExecStart=__NODE__ index.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

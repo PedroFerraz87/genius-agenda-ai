@@ -1,0 +1,17 @@
+# Servidor do Genius Agenda AI (API, agente e worker de lembretes).
+# Os marcadores __USER__ e __DIR__ são preenchidos por deploy/instalar.sh.
+[Unit]
+Description=Genius Agenda AI - servidor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__DIR__/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

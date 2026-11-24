@@ -1,0 +1,27 @@
+# Segredos
+.env
+credentials.json
+client_secret*.json
+token.json
+
+# Banco local
+*.db
+*.db-journal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema e editores
+.vscode/
+.idea/
+Thumbs.db
+
+# Logs locais
+logs/
+
+# Ponte WhatsApp Web (sessão = acesso ao WhatsApp, nunca versionar)
+bridge/auth*/
+bridge/node_modules/

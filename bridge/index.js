@@ -178,4 +178,11 @@ http
   })
   .listen(PORT, "127.0.0.1", () => console.log(`[ponte] envio local em http://127.0.0.1:${PORT}/send`));
 
+// Logo após parear, o Baileys pede reenvio de mensagens que ainda não consegue
+// decifrar, e o WhatsApp às vezes responde "bad-request". Esse erro escapa como
+// promessa rejeitada e derrubava a ponte; registra e segue conectado.
+process.on("unhandledRejection", (err) => {
+  console.error("[aviso] erro interno ignorado:", err?.message || err);
+});
+
 connect();
